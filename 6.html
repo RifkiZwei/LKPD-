@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Latihan DOM</title>
+</head>
+<body>
+
+<p id="teks">Ini paragraf yang bakal berubah warna.</p>
+<button onclick="ubahWarna()">Ubah Warna</button>
+
+<br><br>
+
+<div id="wadah"></div>
+<button onclick="tambahElemen()">Tambah Elemen</button>
+
+<script>
+function ubahWarna() {
+    let p = document.getElementById("teks");
+    p.style.color = "red";
+}
+
+function tambahElemen() {
+    let div = document.getElementById("wadah");
+
+    let baru = document.createElement("p");
+    baru.textContent = "rehan stres.";
+
+    div.appendChild(baru);
+}
+</script>
+
+</body>
+</html>
