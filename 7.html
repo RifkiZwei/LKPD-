@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Latihan JS</title>
+  <style>
+    #preview {
+      margin-top: 10px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <p id="paragraf">bankai kanonbiraki benihime no aratame.</p>
+  <button onclick="sembunyi()">Sembunyikan</button>
+
+  <br><br>
+
+  <input type="text" id="inputan" placeholder="isi woi" oninput="tampilLive()">
+  <div id="preview"></div>
+
+  <script>
+    function sembunyi() {
+      let p = document.getElementById("paragraf")
+      p.style.display = "none"
+    }
+
+    function tampilLive() {
+      let teks = document.getElementById("inputan").value
+      document.getElementById("preview").textContent = teks
+    }
+  </script>
+
+</body>
+</html>

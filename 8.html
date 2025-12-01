@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Validasi Password</title>
+  <style>
+    #info {
+      margin-top: 8px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <input type="password" id="pw" placeholder="pw" oninput="cekPW()">
+  <div id="info"></div>
+
+  <script>
+    function cekPW() {
+      let pw = document.getElementById("pw").value
+      let info = document.getElementById("info")
+
+      if (pw.length < 8) {
+        info.innerHTML = "kurang ti 8 moal bisa"
+        info.style.color = "red"
+      } else {
+        info.innerHTML = "nah kitu"
+        info.style.color = "green"
+      }
+    }
+  </script>
+
+</body>
+</html>

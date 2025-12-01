@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Kalkulator Mini</title>
+  <style>
+    body { font-family: sans-serif; }
+    input { margin: 4px 0; padding: 6px; }
+    button { margin: 4px 2px; padding: 6px 10px; }
+    #hasil { margin-top: 10px; font-weight: bold; }
+  </style>
+</head>
+<body>
+
+  <h2>Kalkulator Mini</h2>
+
+  <input type="number" id="angka1" placeholder="Angka pertama"><br>
+  <input type="number" id="angka2" placeholder="Angka kedua"><br>
+
+  <button onclick="hitung('tambah')">+</button>
+  <button onclick="hitung('kurang')">-</button>
+  <button onclick="hitung('kali')">*</button>
+  <button onclick="hitung('bagi')">/</button>
+  <button onclick="resetCalc()">Reset</button>
+
+  <div id="hasil"></div>
+
+  <script>
+    function hitung(operasi) {
+      let a = document.getElementById("angka1").value
+      let b = document.getElementById("angka2").value
+      let out = document.getElementById("hasil")
+
+      if (a === "" || b === "") {
+        out.innerHTML = "Isi dulu dua-duanya ya."
+        out.style.color = "red"
+        return
+      }
+
+      a = parseFloat(a)
+      b = parseFloat(b)
+
+      let h = 0
+
+      if (operasi === "tambah") h = a + b
+      if (operasi === "kurang") h = a - b
+      if (operasi === "kali") h = a * b
+      if (operasi === "bagi") {
+        if (b === 0) {
+          out.innerHTML = "Ga bisa bagi 0 dong."
+          out.style.color = "red"
+          return
+        }
+        h = a / b
+      }
+
+      out.innerHTML = "Hasil: " + h
+      out.style.color = "black"
+    }
+
+    function resetCalc() {
+      document.getElementById("angka1").value = ""
+      document.getElementById("angka2").value = ""
+      document.getElementById("hasil").innerHTML = ""
+    }
+  </script>
+
+</body>
+</html>
