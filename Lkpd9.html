@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+ <body>
+
+ <h2>Game Tebak Angka</h2>
+
+ <input type="number" id="tebakan" placeholder="Masukkan angka 1–10">
+ <button onclick="cekTebakan()">Coba!</button>
+ <button onclick="resetGame()">Reset</button>
+
+ <p id="hasil"></p>
+
+ <script>
+ let angkaBenar = Math.floor(Math.random() * 10) + 1;
+
+ function cekTebakan() {
+   let tebakan = parseInt(document.getElementById("tebakan").value);
+   let pesan = "";
+
+   if (tebakan === angkaBenar) {
+     pesan = "Alah hoki";
+   } else {
+     pesan = "Salah, karbit";
+   }
+
+   document.getElementById("hasil").innerHTML = pesan;
+ }
+
+ function resetGame() {
+   document.getElementById("tebakan").value = "";
+   document.getElementById("hasil").innerHTML = "";
+   angkaBenar = Math.floor(Math.random() * 10) + 1; 
+ }
+ </script>
+
+ </body>
+</html>
